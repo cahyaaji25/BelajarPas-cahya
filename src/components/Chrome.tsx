@@ -56,7 +56,7 @@ export function Footer() {
         </p>
 
         <p className="text-xs text-slate-400">
-          © {new Date().getFullYear()} BelajarPas
+          © {new Date().getFullYear()} Cahya Purnama Aji
         </p>
 
       </div>
