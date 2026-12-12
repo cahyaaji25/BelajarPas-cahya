@@ -1,0 +1,305 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   GLOBAL STYLING
+======================================== */
+
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #bfdbfe;
+  color: #1e40af;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes growBar {
+  from {
+    width: 0;
+  }
+}
+
+/* ========================================
+   ANIMATION UTILITIES
+======================================== */
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out both;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-grow-bar {
+  animation: growBar 1s ease-out both;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   RESULT PAGE ANIMATIONS
+======================================== */
+
+@keyframes resultEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes resultScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) rotate(-12deg);
+  }
+  70% {
+    transform: scale(1.08) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes resultFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes resultProgress {
+  from {
+    width: 0;
+  }
+}
+
+.result-hero {
+  animation: resultEnter 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.result-award {
+  animation:
+    resultScale 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both,
+    resultFloat 3s ease-in-out 1s infinite;
+}
+
+.result-item {
+  opacity: 0;
+  animation: resultEnter 550ms ease-out forwards;
+}
+
+.result-item:nth-child(2) {
+  animation-delay: 350ms;
+}
+
+.result-item:nth-child(3) {
+  animation-delay: 450ms;
+}
+
+.result-item:nth-child(4) {
+  animation-delay: 550ms;
+}
+
+.result-item:nth-child(5) {
+  animation-delay: 650ms;
+}
+
+.result-item:nth-child(6) {
+  animation-delay: 750ms;
+}
+
+.result-title {
+  opacity: 0;
+  animation: resultEnter 650ms ease-out 800ms forwards;
+}
+
+.result-section {
+  animation: resultEnter 650ms ease-out both;
+}
+
+.result-score,
+.result-card,
+.result-tip {
+  opacity: 0;
+  animation: resultEnter 550ms ease-out forwards;
+}
+
+.result-progress {
+  width: 0;
+  animation: resultProgress 1200ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-hero,
+  .result-award,
+  .result-item,
+  .result-title,
+  .result-section,
+  .result-score,
+  .result-card,
+  .result-tip,
+  .result-progress {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* Scroll Reveal Animation */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-35px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(35px);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Stagger animation */
+[data-delay="120"] {
+  transition-delay: 120ms;
+}
+
+[data-delay="240"] {
+  transition-delay: 240ms;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
